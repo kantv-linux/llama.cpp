@@ -106,17 +106,17 @@ llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF
 ## Branches
 
 - master
-  https://github.com/kan-linux/ggml-hexagon/tree/master, track [upstream llama.cpp project](https://github.com/ggml-org/llama.cpp/).
+  https://github.com/kan-linux/llama.cpp/tree/master, track [upstream llama.cpp project](https://github.com/ggml-org/llama.cpp/).
 
 - self-build-jz
-  https://github.com/kan-linux/ggml-hexagon/tree/self-build-jz, the default branch, FastRPC-based ggml-hexagon & upstream dspqueue-based ggml-hexagon can be found in this branch.
+  https://github.com/kan-linux/llama.cpp/tree/self-build-jz, the default branch, FastRPC-based ggml-hexagon & upstream dspqueue-based ggml-hexagon can be found in this branch.
 
 - pr_to_upstream_v3
-  [https://github.com/kan-linux/ggml-hexagon/tree/pr_to_upstream_v3](https://github.com/ggml-hexagon/ggml-hexagon/tree/pr_to_upstream_v3), candidate PR to upstream llama.cpp.
+  [https://github.com/kan-linux/llama.cpp/tree/pr_to_upstream_v3](https://github.com/kan-linux/llama.cpp/tree/pr_to_upstream_v3), candidate PR to upstream llama.cpp.
 
 ## Introducing FastRPC-based ggml-hexagon
 
-Pls refer to [Introducing FastRPC-based ggml-hexagon](https://github.com/kan-linux/ggml-hexagon/discussions/84)
+Pls refer to [Introducing FastRPC-based ggml-hexagon](https://github.com/kan-linux/llama.cpp/discussions/84)
 
 
 ## PP & TG Performance Comparison
