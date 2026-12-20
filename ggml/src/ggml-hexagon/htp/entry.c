@@ -1253,6 +1253,7 @@ static void build_htp_octx(
     octx->n_hvx     = g_dsp_ctx->htp_ctx->n_hvx;
     octx->n_hvx_div = g_dsp_ctx->htp_ctx->n_hvx_div;
     octx->status    = HTP_STATUS_OK;
+    octx->ddr_spad_used = 0;
 }
 
 // Try HMX precompute (simple 2D path). Mirrors ggml_hexagon_precompute_hmx_mm_params
@@ -1449,7 +1450,7 @@ static int build_mm_kernel_params(struct htp_ops_context * octx) {
     } else {
         // Quantized HVX path (Q4_0, Q4_1, Q8_0, IQ4_NL, MXFP4, K-quants, Q1_0, Q2_0)
         kparams->tile_size         = (int32_t) htp_tensor_get_tile_size(wtype);
-        kparams->aligned_tile_size = (int32_t) htp_tensor_get_tile_padded_size(wtype);
+        kparams->aligned_tile_size = (int32_t) htp_mm_hvx_aligned_tile_size(wtype, (uint32_t) ne10);
 
         const bool k_align   = (ne10 % htp_tensor_get_tile_k(wtype) == 0);
         const bool try_tiled = k_align && kparams->tile_size > 0;

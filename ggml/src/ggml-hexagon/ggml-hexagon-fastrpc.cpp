@@ -2998,8 +2998,9 @@ static void ggml_hexagon_precompute_fused_mmnx_params(
             // hvx_mm_nx_2d_tiled drives weight-tile DMA from tile_size /
             // aligned_tile_size (tile_row_stride = n_k_tiles_w * tile_size).
             // Zero here silently reads every tile from the same address.
+            // Follows htp_kparams_solve_hvx_mm: packed tiles report unpadded tile_size.
             kparams->tile_size      = (int32_t) htp_tensor_get_tile_size(wtype);
-            kparams->aligned_tile_size = (int32_t) htp_tensor_get_tile_padded_size(wtype);
+            kparams->aligned_tile_size = (int32_t) htp_mm_hvx_aligned_tile_size(wtype, (uint32_t) ne10);
             kparams->act_row_size   = (int32_t) act_row_size;
             kparams->vtcm_bias_size = 0;
             kparams->vtcm_size      = (int32_t) L.total_bytes;
@@ -3226,7 +3227,7 @@ static void ggml_hexagon_precompute_hvx_mm_params(
     if (is_quant) {
         // Quantized HVX
         kparams->tile_size = (int32_t) htp_tensor_get_tile_size(wtype);
-        kparams->aligned_tile_size = (int32_t) htp_tensor_get_tile_padded_size(wtype);
+        kparams->aligned_tile_size = (int32_t) htp_mm_hvx_aligned_tile_size(wtype, (uint32_t) ne10);
 
         const bool k_align = (ne10 % (int) htp_tensor_get_tile_k(wtype) == 0);
 

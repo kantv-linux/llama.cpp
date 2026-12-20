@@ -18,7 +18,7 @@ extern "C" {
 
 #define SIZE_IN_MB                     (1 << 20)
 
-#define GGML_HEXAGON_VERSION           "1.0.2"
+#define GGML_HEXAGON_VERSION           "1.0.3"
 
 /* Op-level profiling is disabled by default
  * Compile with -DHEX_OP_PROF=1 to enable */
