@@ -109,7 +109,7 @@ llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF
   https://github.com/kan-linux/llama.cpp/tree/master, track [upstream llama.cpp project](https://github.com/ggml-org/llama.cpp/).
 
 - self-build-jz
-  https://github.com/kan-linux/llama.cpp/tree/self-build-jz, the default branch, FastRPC-based ggml-hexagon & upstream dspqueue-based ggml-hexagon can be found in this branch.
+  https://github.com/kan-linux/llama.cpp/tree/self-build-jz, the default branch, FastRPC-based ggml-hexagon & upstream dspqueue-based ggml-hexagon & other customized contents can be found in this branch.
 
 - pr_to_upstream_v3
   [https://github.com/kan-linux/llama.cpp/tree/pr_to_upstream_v3](https://github.com/kantv-linux/llama.cpp/tree/pr_to_upstream_v3), candidate PR to upstream llama.cpp.
