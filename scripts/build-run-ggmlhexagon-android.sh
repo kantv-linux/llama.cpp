@@ -1171,7 +1171,7 @@ function run_llamabench()
 
 function run_llamacli_all()
 {
-    local models=("minicpm5-1b" "qwen3-2b" "qwen3-4b" "spark-1b" "gemma4-e2b" "gemma4-e4b" "nanbeige-3b" "qwen3-9b" "llama3" "qwen1" "nanbeige-3b-q80" "minicpm5-1b-q80" "minicpm5-1b-q4-k-m" "minicpm5-2b-q80" "spark-4b")
+    local models=("minicpm5-1b" "qwen3-2b" "qwen3-4b" "spark-1b" "gemma4-e2b" "gemma4-e4b" "nanbeige-3b" "llama3" "qwen1" "nanbeige-3b-q80" "minicpm5-1b-q80" "minicpm5-1b-q4-k-m" "minicpm5-2b-q80" "spark-4b" "qwen3-9b")
 
     local total=${#models[@]}
     local count=0
